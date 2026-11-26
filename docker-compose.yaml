@@ -1,0 +1,13 @@
+# Portfolio for poovizhimangai.tech, served by nginx behind the VPS's Traefik proxy.
+services:
+  web:
+    build:
+      context: https://github.com/poovizhimangaipatchirajan/portfolio.git#master
+    image: portfolio-web:latest
+    restart: unless-stopped
+    labels:
+      - traefik.enable=true
+      - traefik.http.routers.portfolio.rule=Host(`poovizhimangai.tech`) || Host(`www.poovizhimangai.tech`)
+      - traefik.http.routers.portfolio.entrypoints=websecure
+      - traefik.http.routers.portfolio.tls.certresolver=letsencrypt
+      - traefik.http.services.portfolio.loadbalancer.server.port=80

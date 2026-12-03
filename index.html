@@ -168,6 +168,9 @@ header{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--bg) 8
 .sk{min-height:36px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--bg2);color:var(--ink);font:500 14px Inter,sans-serif;cursor:pointer;transition:all .2s}
 .sk:hover{border-color:var(--acc2)}
 .sk[aria-pressed=true]{background:var(--acc2);border-color:var(--acc2);color:var(--bg)}
+.grp.wide{grid-column:1/-1}
+.gnote{color:var(--mute);font-size:14.5px;margin:-6px 0 14px}
+.sk.work{border-color:color-mix(in srgb,var(--acc) 45%,var(--line))}
 .sk.learn{border-style:dashed;background:transparent;color:var(--mute)}
 .sk sup{font-size:11px;color:var(--acc);margin-left:3px}
 .skinfo{margin-top:18px;min-height:26px;color:var(--mute);font-size:15px}
@@ -275,7 +278,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
     <div class="rv">
       <div class="kicker">About</div>
       <h2>From enterprise systems to multi-agent systems.</h2>
-      <p class="lede">I work at Infosys on banking applications. Before that I built large-scale enterprise software at Wipro and Cognizant, mostly in Java. I hold an M.Sc. in Computer Science from the College of Engineering, Guindy (Anna University).</p>
+      <p class="lede">I work at Infosys on banking applications. Before that I built large-scale enterprise software at Wipro and Cognizant, mostly in Java, Spring Boot, Kafka and Cassandra. I hold an M.Sc. in Computer Science from the College of Engineering, Guindy (Anna University).</p>
       <p class="lede">In 2026 I went all-in on GenAI: LLMs, RAG, CrewAI and AutoGen agents, MCP and n8n automation. I learned by shipping, with more than twenty builds and four production-grade products that you can click through below.</p>
     </div>
     <div class="princ rv">
@@ -346,7 +349,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
     <div class="rv">
       <div class="kicker">Skills</div>
       <h2>Tap a skill to see where I've used it.</h2>
-      <div class="legend"><span><sup style="color:var(--acc)">●</sup> number of projects that use it</span><span>Dashed: currently learning</span></div>
+      <p class="lede">GenAI on top of a solid enterprise base: seven-plus years of Java in production.</p>
+      <div class="legend"><span><sup style="color:var(--acc)">●</sup> number of projects that use it</span><span>Dashed: currently learning</span><span>Orange outline: enterprise work experience</span></div>
     </div>
     <div class="skills" id="sks"></div>
     <div class="skinfo" id="skinfo" aria-live="polite"></div>
@@ -437,7 +441,8 @@ const skillGroups = [
   ['Core stack',[['Python',ALL4],['GenAI',ALL4],['LLMs',ALL4],['Prompt Engineering',ALL4],['LangChain',['b5','b6','b7','b8']],['RAG',['b1','b13','b14','b5','b6','b7']],['Embeddings',['b1','b13','b14','b5','b6']],['Vector Databases',['b1','b13','b14','b5','b6']],['AI Agents',['vyntra','dayflow','nunnarivu','b1','b2','b4','b5','b9','b11']],['Multi-Agent Systems',['vyntra','nunnarivu','b1','b4','b5','b11']],['FastAPI',[...ALL4,'b1','b13','b14']],['Streamlit',['b1','b13','b14','b7','b5','b6','b2']],['REST APIs',ALL4],['n8n',['b9','b11','b12']]]],
   ['Agentic AI',[['CrewAI',['vyntra','b4','b5']],['AutoGen',['nunnarivu','b1','b2']],['Agent Tools',['dayflow','b2','b4','b9']],['Tool Calling',['dayflow','b2','b4','b9']],['MCP',['b9']],['Human-in-the-Loop',['nunnarivu','dayflow','b1','b11']]]],
   ['Advanced AI',[['KG-RAG',['b7','b14']],['Neo4j',['b7','b14']],['NetworkX',['b7']],['RAG Evaluation',['b13','b14']],['Guardrails',['nunnarivu','revuza','dayflow','b1','b13','b14']],['Fine-Tuning',0],['LoRA',0],['QLoRA',0],['SLM',0],['Knowledge Distillation',0]]],
-  ['Development & automation',[['Git',ALL4],['GitHub',ALL4],['Docker',ALL4],['Postman',[]],['Playwright',['revuza']],['PyAutoGUI',[]],['LangSmith',['b8']],['Pydantic',['vyntra','dayflow','revuza']]]]
+  ['Development & automation',[['Git',ALL4],['GitHub',ALL4],['Docker',ALL4],['Postman',[]],['Playwright',['revuza']],['PyAutoGUI',[]],['LangSmith',['b8']],['Pydantic',['vyntra','dayflow','revuza']]]],
+  ['Enterprise engineering · 7+ years',[['Core Java','w'],['Spring Boot','w'],['Microservices','w'],['Spring MVC','w'],['J2EE / JSP','w'],['ReactJS','w'],['JavaScript','w'],['Apache Kafka','w'],['Cassandra','w'],['Apache Karaf','w'],['MySQL','w'],['JUnit','w'],['Maven','w'],['Apache Tomcat','w'],['Oracle WebLogic','w'],['Pivotal Cloud Foundry','w'],['Jira','w'],['Bitbucket','w']],1]
 ];
 
 
@@ -454,7 +459,7 @@ const kb = [
   {t:'Contact',k:'contact email hire reach talk message location chennai',a:'She is based in Chennai, India. Email poovizhimangaipatchirajan@gmail.com, or see the Contact section.'},
   {t:'Cost control',k:'cost costs token tokens budget budgets cheap spend caching cache tiers model optimisation optimization',a:'Cost control is built into every project: fast and smart model tiers and per-run budgets in Vyntra, batching, caching and monthly token budgets in Revuza, and daily per-user limits in Nunnarivu.'},
   {t:'Testing and quality',k:'test tests testing quality coverage ci playwright pytest reliable production',a:'The four products have more than 1,250 backend tests between them, run in GitHub Actions CI. Revuza adds Playwright browser tests, and LLM calls are faked in tests.'},
-  {t:'Tech stack',k:'stack skills technologies python fastapi react typescript langchain pydantic docker postgres tools',a:'Her main stack is Python, FastAPI, Pydantic, LangChain, CrewAI and AutoGen on the backend, React and TypeScript on the front end, and PostgreSQL, Docker and GitHub Actions for delivery.'},
+  {t:'Tech stack',k:'stack skills technologies python fastapi react typescript langchain pydantic docker postgres tools java spring boot microservices kafka cassandra karaf mysql junit maven tomcat weblogic',a:'Her main stack is Python, FastAPI, Pydantic, LangChain, CrewAI and AutoGen on the backend, React and TypeScript on the front end, and PostgreSQL, Docker and GitHub Actions for delivery. From 7+ years of enterprise work she also brings Core Java, Spring Boot, microservices, Kafka, Cassandra, Karaf, MySQL and JUnit.'},
   {t:'Deployment',k:'deploy deployment vps hosting docker compose nginx caddy traefik production live domain',a:'All four products run in production on her own VPS with Docker Compose behind nginx, Caddy or Traefik, on subdomains of poovizhimangai.tech.'},
   {t:'Currently learning',k:'learning fine-tuning finetuning lora qlora slm distillation guardrails evaluation next',a:'She is currently going deeper into fine-tuning with LoRA and QLoRA, small language models, knowledge distillation and RAG evaluation.'}
 ];
@@ -514,8 +519,9 @@ $('#bl').innerHTML = builds.map(b => b.priv
 
 /* skills */
 const nameOf = id => (projects.find(p=>p.id===id)||{}).name || (builds.find(b=>b.id===id)||{}).n;
-$('#sks').innerHTML = skillGroups.map(([g, items]) => `<div class="grp rv"><h3>${esc(g)}</h3><div class="chips">${items.map(([n, ids]) =>
+$('#sks').innerHTML = skillGroups.map(([g, items, wide]) => `<div class="grp rv${wide?' wide':''}"><h3>${esc(g)}</h3>${wide?'<p class="gnote">Infosys (banking) · Wipro (telecom network management for Fujitsu) · Cognizant (wealth management for Northern Trust)</p>':''}<div class="chips">${items.map(([n, ids]) =>
   ids===0 ? `<button type="button" class="sk learn" data-s="${esc(n)}">${esc(n)}</button>`
+  : ids==='w' ? `<button type="button" class="sk work" data-s="${esc(n)}">${esc(n)}</button>`
   : `<button type="button" class="sk" data-s="${esc(n)}" data-ids="${ids.join(',')}">${esc(n)}${ids.length?`<sup>${ids.length}</sup>`:''}</button>`).join('')}</div></div>`).join('');
 const targets = () => document.querySelectorAll('.proj,.b');
 document.querySelectorAll('.sk').forEach(b => b.addEventListener('click', () => {
@@ -525,6 +531,7 @@ document.querySelectorAll('.sk').forEach(b => b.addEventListener('click', () => 
   const info = $('#skinfo');
   if (on) { info.textContent = ''; return; }
   b.setAttribute('aria-pressed', 'true');
+  if (b.classList.contains('work')) { info.innerHTML = `<b>${esc(b.dataset.s)}</b>: used in production during 7+ years of enterprise work across banking, telecom and wealth management.`; return; }
   if (b.classList.contains('learn')) { info.innerHTML = `<b>${esc(b.dataset.s)}</b>: currently learning, with a project on the way.`; return; }
   const ids = (b.dataset.ids || '').split(',').filter(Boolean);
   if (!ids.length) { info.innerHTML = `<b>${esc(b.dataset.s)}</b>: part of my everyday toolkit.`; return; }
@@ -536,7 +543,7 @@ document.querySelectorAll('.sk').forEach(b => b.addEventListener('click', () => 
 /* orbit chips */
 const orb = (el, list, r) => { el.innerHTML = list.map((t, i) => `<i style="--a:${i * 360 / list.length}deg;--r:${r}"><b>${esc(t)}</b></i>`).join(''); };
 orb($('#ring1'), ['CrewAI','RAG','FastAPI','MCP','LangChain','n8n'], 'min(215px, 39vw)');
-orb($('#ring2'), ['AutoGen','Agents','Python','Pydantic'], 'min(172px, 31vw)');
+orb($('#ring2'), ['AutoGen','Java','Python','Pydantic','Spring Boot'], 'min(172px, 31vw)');
 
 /* typed rotator */
 {
